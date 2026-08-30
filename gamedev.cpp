@@ -77,7 +77,7 @@ Color getBrickColor(float u,float v,float dist,int hitType){
     return Color((sf::Uint8)std::min(255.f,c.r*fog),(sf::Uint8)std::min(255.f,c.g*fog),(sf::Uint8)std::min(255.f,c.b*fog));
 }
 
-// ── Draw a menu button, returns true if mouse is hovering ────────
+
 bool drawButton(RenderWindow& win, Font& font, float x, float y, float w, float h,
                 const std::string& label, Vector2f mousePos, Color baseColor) {
     FloatRect bounds(x, y, w, h);
@@ -90,7 +90,7 @@ bool drawButton(RenderWindow& win, Font& font, float x, float y, float w, float 
     btn.setOutlineColor(Color(255,255,255,hover?200:80));
     btn.setOutlineThickness(1.5f);
 
-    // Subtle glow on hover
+    
     if (hover) {
         RectangleShape glow({w+10.f, h+10.f});
         glow.setOrigin(5.f, 5.f); glow.setPosition(x, y);
@@ -115,7 +115,7 @@ int main() {
     bool isFullscreen = false;
     GameState state   = MENU;
 
-    // Lambda to (re)create the window with correct mode
+    
     RenderWindow window;
     auto applyWindowMode = [&]() {
         if (isFullscreen)
@@ -147,7 +147,7 @@ int main() {
         const float delta=1.f/60.f;
         gameTime+=delta; shootTimer+=delta;
 
-        // Get mouse position mapped to our fixed 800x600 view
+        
         Vector2f mousePos = window.mapPixelToCoords(Mouse::getPosition(window));
 
         Event ev;
@@ -165,38 +165,38 @@ int main() {
                 }
             }
 
-            // Menu button clicks
+            
             if (state==MENU && ev.type==Event::MouseButtonPressed && ev.mouseButton.button==Mouse::Left) {
-                // PLAY button: y=310
+                
                 if (mousePos.y>=310&&mousePos.y<=365&&mousePos.x>=250&&mousePos.x<=550) {
                     state=PLAYING;
                     window.setMouseCursorVisible(false);
                     window.setMouseCursorGrabbed(true);
                     Mouse::setPosition(WIN_CENTER, window);
                 }
-                // FULLSCREEN button: y=385
+                
                 if (mousePos.y>=385&&mousePos.y<=440&&mousePos.x>=250&&mousePos.x<=550) {
                     isFullscreen=!isFullscreen;
                     applyWindowMode();
                 }
-                // QUIT button: y=460
+                
                 if (mousePos.y>=460&&mousePos.y<=515&&mousePos.x>=250&&mousePos.x<=550) {
                     window.close();
                 }
             }
 
-            // In-game door interaction
+            
             if (state==PLAYING && ev.type==Event::KeyPressed && ev.key.code==Keyboard::E) {
                 int tx=(int)(playerX+cosf(viewAngle)*1.2f),ty=(int)(playerY+sinf(viewAngle)*1.2f);
                 for(auto& d:doors)if(d.x==tx&&d.y==ty)d.opening=!d.opening;
             }
         }
 
-        // ── MENU STATE ──────────────────────────────────────────
+        
         if (state==MENU) {
             window.clear(Color(4,4,16));
 
-            // Animated background grid
+            
             for (int gx=0;gx<WIDTH;gx+=40) {
                 RectangleShape line({1.f,(float)HEIGHT});
                 line.setPosition((float)gx,0);
@@ -210,7 +210,7 @@ int main() {
                 window.draw(line);
             }
 
-            // Title
+            
             Text title("ECLIPSE",font,72);
             title.setOrigin(title.getLocalBounds().width*0.5f,0);
             title.setPosition(WIDTH*0.5f,55.f);
@@ -224,58 +224,58 @@ int main() {
             sub.setFillColor(Color(100,180,200,200));
             window.draw(sub);
 
-            // Separator line under subtitle
+            
             RectangleShape sep({240.f,1.f}); sep.setOrigin(120.f,0);
             sep.setPosition(WIDTH*0.5f,178.f); sep.setFillColor(Color(0,160,200,150));
             window.draw(sep);
 
-            // Controls hint (standalone, ABOVE the buttons panel)
+            
             Text hint("WASD  Move       Mouse  Look\n  E  Interact         ESC  Menu",font,13);
             hint.setOrigin(hint.getLocalBounds().width*0.5f,0);
             hint.setPosition(WIDTH*0.5f,190.f);
             hint.setFillColor(Color(120,140,150,180));
             window.draw(hint);
 
-            // Separator line above buttons
+            
             RectangleShape sep2({240.f,1.f}); sep2.setOrigin(120.f,0);
             sep2.setPosition(WIDTH*0.5f,290.f); sep2.setFillColor(Color(0,160,200,100));
             window.draw(sep2);
 
-            // Panel background (buttons area only)
+           
             RectangleShape panel({320.f,235.f});
             panel.setOrigin(160.f,0.f); panel.setPosition(WIDTH*0.5f,297.f);
             panel.setFillColor(Color(10,10,30,170));
             panel.setOutlineColor(Color(0,160,200,120)); panel.setOutlineThickness(1.5f);
             window.draw(panel);
 
-            // Buttons (Y positions match click detection above)
+            
             std::string fsLabel = isFullscreen ? "FULLSCREEN  :  ON" : "FULLSCREEN  :  OFF";
             drawButton(window,font,250,310,300,50,"  PLAY",         mousePos,Color(20,90,40));
             drawButton(window,font,250,385,300,50,fsLabel,          mousePos,Color(20,50,100));
             drawButton(window,font,250,460,300,50,"  QUIT",         mousePos,Color(100,20,20));
 
-            // Version tag
+            
             Text ver("v2.0",font,12); ver.setPosition(WIDTH-50.f,HEIGHT-25.f);
             ver.setFillColor(Color(60,60,80)); window.draw(ver);
 
             window.display();
-            continue; // skip game loop below
+            continue; 
         }
 
-        // ── PLAYING STATE ────────────────────────────────────────
+        
 
-        // Door animation
+        
         for(auto& d:doors){
             if(d.opening&&d.offset<1.f)d.offset=std::min(1.f,d.offset+2.f*delta);
             if(!d.opening&&d.offset>0.f)d.offset=std::max(0.f,d.offset-2.f*delta);
         }
-        // Particle update
+        
         for(int i=0;i<(int)particles.size();){auto& p=particles[i];p.x+=p.vx*delta;p.y+=p.vy*delta;p.life-=delta;if(p.life<=0.f)particles.erase(particles.begin()+i);else ++i;}
 
-        // Mouse look
+        
         { Vector2i mp=Mouse::getPosition(window); viewAngle+=(mp.x-WIN_CENTER.x)*0.0025f; Mouse::setPosition(WIN_CENTER,window); }
 
-        // Movement
+       
         const float spd=3.5f*delta;
         auto canMove=[&](float nx,float ny)->bool{
             int mx=(int)nx,my=(int)ny;if(mx<0||mx>=MAP_SIZE||my<0||my>=MAP_SIZE)return false;
@@ -286,7 +286,7 @@ int main() {
         if(Keyboard::isKeyPressed(Keyboard::A)){if(canMove(playerX+cosf(saL)*spd,playerY))playerX+=cosf(saL)*spd;if(canMove(playerX,playerY+sinf(saL)*spd))playerY+=sinf(saL)*spd;}
         if(Keyboard::isKeyPressed(Keyboard::D)){if(canMove(playerX+cosf(saR)*spd,playerY))playerX+=cosf(saR)*spd;if(canMove(playerX,playerY+sinf(saR)*spd))playerY+=sinf(saR)*spd;}
 
-        // Shooting
+        
         if(Mouse::isButtonPressed(Mouse::Left)&&shootTimer>0.25f){
             shootTimer=0.f;float wallD=getWallDist(playerX,playerY,viewAngle);
             if(targetAlive){
@@ -298,12 +298,12 @@ int main() {
             }
         }
 
-        // ── Render game ──────────────────────────────────────────
+        
         window.clear(Color(4,4,16));
         {RectangleShape c({(float)WIDTH,HEIGHT/2.f});c.setFillColor(Color(8,8,24));window.draw(c);}
         {RectangleShape f({(float)WIDTH,HEIGHT/2.f});f.setFillColor(Color(14,11,9));f.setPosition(0,HEIGHT/2.f);window.draw(f);}
 
-        // Walls
+        
         wallVerts.clear();
         for(int c=0;c<WIDTH;c++)zBuffer[c]=(float)MAP_SIZE;
         for(int col=0;col<WIDTH;col++){
@@ -331,7 +331,7 @@ int main() {
         }
         window.draw(wallVerts);
 
-        // Enemy
+        
         if(targetAlive){
             float dxE=targetX-playerX,dyE=targetY-playerY,eDist=sqrtf(dxE*dxE+dyE*dyE);
             float eAng=atan2f(dyE,dxE)-viewAngle;
@@ -343,20 +343,20 @@ int main() {
                     dot.setPosition(sX,HEIGHT*0.5f);int pv=155+(int)(95*sinf(gameTime*8.f));dot.setFillColor(Color(pv,45,255,205));window.draw(dot);}
             }
         }
-        // Particles
+        
         for(auto& p:particles){float dpx=p.x-playerX,dpy=p.y-playerY,pDist=sqrtf(dpx*dpx+dpy*dpy);
             float pAng=atan2f(dpy,dpx)-viewAngle;while(pAng>PI)pAng-=2.f*PI;while(pAng<-PI)pAng+=2.f*PI;
             if(fabsf(pAng)<FOV*0.5f){float sX=(pAng+FOV*0.5f)/FOV*WIDTH,sz=std::max(1.5f,6.f/pDist);
                 RectangleShape pk({sz,sz});pk.setPosition(sX,HEIGHT*0.5f);pk.setFillColor(Color(p.color.r,p.color.g,p.color.b,(sf::Uint8)(p.life*500.f)));window.draw(pk);}
         }
-        // Interact prompt
+        
         {int tx=(int)(playerX+cosf(viewAngle)*1.2f),ty=(int)(playerY+sinf(viewAngle)*1.2f);
          if(tx>=0&&tx<MAP_SIZE&&ty>=0&&ty<MAP_SIZE&&worldMap[ty][tx]==4){Text t("[ E ]  OPEN / CLOSE",font,16);t.setOrigin(t.getLocalBounds().width*0.5f,0);t.setPosition(WIDTH*0.5f,HEIGHT-72.f);t.setFillColor(Color::Yellow);window.draw(t);}}
-        // Crosshair
+        
         {const float CX=WIDTH*0.5f,CY=HEIGHT*0.5f,HL=9.f;Color cc(235,235,235,185);
          RectangleShape hL({HL*2.f+1.f,2.f});hL.setOrigin(HL,1.f);hL.setPosition(CX,CY);hL.setFillColor(cc);window.draw(hL);
          RectangleShape vL({2.f,HL*2.f+1.f});vL.setOrigin(1.f,HL);vL.setPosition(CX,CY);vL.setFillColor(cc);window.draw(vL);}
-        // Gun sprite
+        
         {float bobY=0.f;if(Keyboard::isKeyPressed(Keyboard::W)||Keyboard::isKeyPressed(Keyboard::S)||Keyboard::isKeyPressed(Keyboard::A)||Keyboard::isKeyPressed(Keyboard::D))bobY=sinf(gameTime*10.f)*4.5f;
          float gx=WIDTH*0.47f,gy=HEIGHT*0.63f+bobY;
          RectangleShape barrel({158.f,11.f});barrel.setPosition(gx,gy);barrel.setFillColor(Color(36,38,42));window.draw(barrel);
@@ -367,14 +367,14 @@ int main() {
          RectangleShape tg({30.f,4.f});tg.setPosition(gx+78.f,gy+13.f);tg.setFillColor(Color(40,38,36));window.draw(tg);
          RectangleShape sight({3.f,6.f});sight.setPosition(gx+149.f,gy-6.f);sight.setFillColor(Color(185,185,190));window.draw(sight);
          if(shootTimer<0.055f){float fade=1.f-shootTimer/0.055f;CircleShape flash(12.f);flash.setOrigin(12.f,12.f);flash.setPosition(gx+157.f,gy+5.f);flash.setFillColor(Color(255,195,65,(sf::Uint8)(fade*160.f)));window.draw(flash);}}
-        // Minimap
+        
         {RectangleShape bg({MAP_SIZE*MS+4.f,MAP_SIZE*MS+4.f});bg.setPosition(MMAP_X-2.f,MMAP_Y-2.f);bg.setFillColor(Color(0,0,0,115));window.draw(bg);
          for(int my=0;my<MAP_SIZE;my++)for(int mx=0;mx<MAP_SIZE;mx++){int wt=worldMap[my][mx];if(!wt)continue;
              RectangleShape cell({MS-0.5f,MS-0.5f});cell.setPosition(MMAP_X+mx*MS,MMAP_Y+my*MS);
              Color wc=wt==4?Color::Yellow:wt==2?Color(138,68,26):wt==3?Color(26,108,126):Color(76,64,60);cell.setFillColor(wc);window.draw(cell);}
          CircleShape pd(MS*0.9f);pd.setOrigin(MS*0.9f,MS*0.9f);pd.setPosition(MMAP_X+playerX*MS,MMAP_Y+playerY*MS);pd.setFillColor(Color::Green);window.draw(pd);
          RectangleShape dir({MS*2.5f,MS*0.4f});dir.setOrigin(0,MS*0.2f);dir.setPosition(MMAP_X+playerX*MS,MMAP_Y+playerY*MS);dir.setRotation(viewAngle*180.f/PI);dir.setFillColor(Color::Green);window.draw(dir);}
-        // Score + ESC hint
+        
         {std::stringstream ss;ss<<"SCORE: "<<(int)score;Text txt(ss.str(),font,21);txt.setPosition(18.f,18.f);txt.setFillColor(Color::Cyan);window.draw(txt);
          Text hint("ESC = Menu",font,13);hint.setPosition(18.f,46.f);hint.setFillColor(Color(100,100,120));window.draw(hint);}
 
