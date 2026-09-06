@@ -48,4 +48,4 @@ g++ gamedev.cpp -o neon_lab -I"path/to/SFML/include" -L"path/to/SFML/lib" -lsfml
 This project is open-source and free to use.
 
 ---
-*Created by Tanmay*
+*Created by Tanmay-psb*
