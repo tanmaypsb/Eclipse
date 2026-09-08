@@ -1,7 +1,7 @@
 
-# 🌌 Eclipse : Raycasting Engine
+# 🌌 Eclipse
 
-A high-fidelity, pseudo-3D raycasting game engine built with C++ and SFML. Step into a "Cyberpunk Neon Laboratory" featuring dynamic environments, interactive mechanics, and vibrant retro-future aesthetics.
+Eclipse is a pseudo-3D raycasting engine built from scratch in C++ and SFML, demonstrating the core techniques behind early 3D FPS rendering.
 
 ![Cyberpunk Aesthetic](https://img.shields.io/badge/Aesthetic-Cyberpunk-blueviolet)
 ![Engine](https://img.shields.io/badge/Engine-Raycasting-cyan)
