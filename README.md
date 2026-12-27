@@ -943,22 +943,13 @@ Built as a personal C++ graphics, game-engine development, and native Android en
 
 ---
 
+
 ## 📜 License
 
-Eclipse is a personal educational project with publicly available source code and is intended to be free to use.
+The original Eclipse source code is licensed under the [MIT License](LICENSE).
 
-Formal licensing terms for the original project code are pending confirmation.
+Copyright © 2026 Tanmay Pratap Singh.
 
-Third-party libraries, fonts, and other dependencies remain subject to their respective licenses.
+Eclipse is free to use, modify, and redistribute under the terms of the MIT License.
 
----
-
-<p align="center">
-  <strong>ECLIPSE</strong>
-  <br>
-  From desktop raycasting to native mobile gameplay.
-</p>
-
-<p align="center">
-  Built with C++ · Powered by Mathematics · Rendered with SFML
-</p>
+Third-party libraries, fonts, and other dependencies remain subject to their respective copyright and licensing terms.
