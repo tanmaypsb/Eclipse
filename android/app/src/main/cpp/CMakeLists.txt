@@ -30,7 +30,7 @@ set_target_properties(sfml-main PROPERTIES
 
 # Eclipse native application
 add_library(eclipse SHARED
-    native-lib.cpp
+    gamedev-android.cpp
 )
 
 target_include_directories(eclipse PRIVATE
