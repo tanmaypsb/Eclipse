@@ -39,3 +39,5 @@ VC_redist.x64.exe
 # Android generated packages
 *.apk
 *.aab
+# Compiled static libraries
+*.a
