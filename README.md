@@ -23,6 +23,16 @@
 
 ---
 
+<p align="center">
+  <a href="https://github.com/tanmaypsb/Eclipse/releases/download/v1.0.0-android/eclipse.apk">
+    <img src="https://img.shields.io/badge/Download_APK-4.01_MB-3DDC84?style=for-the-badge&logo=android&logoColor=white">
+  </a>
+</p>
+
+<p align="center">
+  Android 6.0+ | ARM64 | Free
+</p>
+
 ## 📖 Overview
 
 **Eclipse** is a pseudo-3D raycasting engine built from scratch in **C++** using **SFML**.
