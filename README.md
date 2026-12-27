@@ -23,15 +23,17 @@
 
 ---
 
+
 <p align="center">
-  <a href="https://github.com/tanmaypsb/Eclipse/releases/download/v1.0.0-android/eclipse.apk">
-    <img src="https://img.shields.io/badge/Download_APK-4.01_MB-3DDC84?style=for-the-badge&logo=android&logoColor=white">
+  <a href="https://github.com/tanmaypsb/Eclipse/releases/tag/v1.0.0-android">
+    <img src="https://img.shields.io/badge/Download%20APK-4.01%20MB-brightgreen?style=for-the-badge&logo=android&logoColor=white" alt="Download Eclipse APK">
   </a>
 </p>
 
 <p align="center">
   Android 6.0+ | ARM64 | Free
 </p>
+
 
 ## 📖 Overview
 
