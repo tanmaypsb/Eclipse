@@ -30,3 +30,19 @@ SFML/
 SFML_Extracted/
 winlibs-*/
 VC_redist.x64.exe
+
+# Android generated dependencies
+/android/.dependencies/
+/android/app/src/main/cpp/third_party/sfml/
+/android/app/src/main/jniLibs/
+
+# Android generated packages
+*.apk
+*.aab
+# Compiled static libraries
+*.a
+
+# Android release artifacts and signing keys
+/android/app/release/
+*.jks
+*.keystore
