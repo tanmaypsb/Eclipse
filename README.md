@@ -7,6 +7,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/C%2B%2B-17-blue?style=for-the-badge&logo=cplusplus">
+  <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge">
   <img src="https://img.shields.io/badge/SFML-2.6.2-green?style=for-the-badge">
   <img src="https://img.shields.io/badge/Rendering-Raycasting-purple?style=for-the-badge">
   <img src="https://img.shields.io/badge/Windows-Supported-0078D6?style=for-the-badge&logo=windows">
